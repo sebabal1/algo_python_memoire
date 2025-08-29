@@ -51,18 +51,18 @@ class BinPackingGeneticAlgorithm:
         for generation in range(self.max_generations):
             self.generations_computed = generation + 1
 
-            unique_solutions = len({tuple(ind) for ind in population})
-            diversity_history.append(unique_solutions)
+            unique_solutions = len({tuple(ind) for ind in population}) # Diversité de la population
+            diversity_history.append(unique_solutions) # Historique de la diversité
             
             # 3. evaluation de la population
-            fitness_scores = [self._calcul_fitness(individual) for individual in population]
+            fitness_scores = [self._calcul_fitness(individual) for individual in population] # La plus petite valeur est meilleure
 
-            elite_indices = sorted(range(len(fitness_scores)), key=lambda i: fitness_scores[i])[:self.nb_elites]
-            elites = [copy.deepcopy(population[i]) for i in elite_indices]
+            elite_indices = sorted(range(len(fitness_scores)), key=lambda i: fitness_scores[i])[:self.nb_elites] # Indices des meilleurs individus
+            elites = [copy.deepcopy(population[i]) for i in elite_indices] # Garder les meilleurs individus
             
             # Mise à jour du meilleur individu
-            current_best_idx = fitness_scores.index(min(fitness_scores))
-            current_best_fitness = fitness_scores[current_best_idx]
+            current_best_idx = fitness_scores.index(min(fitness_scores)) # Index du meilleur individu actuel
+            current_best_fitness = fitness_scores[current_best_idx] # Fitness du meilleur individu actuel
             
             if current_best_fitness < best_fitness:
                 best_fitness = current_best_fitness

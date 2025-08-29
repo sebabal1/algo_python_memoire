@@ -11,7 +11,7 @@ class BinPackingBnB:
         self.capacite_max_bac = capacite_max_bac
         self.n_items = len(items)
         self.best_solution = None
-        self.best_num_bins = float('inf')
+        self.best_num_bins = float('inf') # Borne supérieure initiale
         self.nodes_explored = 0
 
      # Calcul de la borne inférieure
@@ -22,7 +22,9 @@ class BinPackingBnB:
     
         poids_total_des_items = sum(articles_restants)
         
-        return max(1, (poids_total_des_items + self.capacite_max_bac - 1) // self.capacite_max_bac)
+        # Max 1 permet d'avoir au moins 1 bac si on a des items
+        # Division entière arrondie vers le haut
+        return max(1, (poids_total_des_items + self.capacite_max_bac - 1) // self.capacite_max_bac) # Arrondi vers le haut
     
     def can_fit(self, item, bin_contents):
         """Vérifie si un item peut être placé dans un bin"""
@@ -49,6 +51,8 @@ class BinPackingBnB:
         
         #To Do ajouter une condition pour éviter de continuer si la borne inférieure est trop grande
 
+        # self.best_num_bins est initialisé à l'infini, donc cette condition est toujours fausse au début
+        # Elle permet d'avoir une borne supérieure pour avoir la meilleure solution réalisable
         if len(current_bins) + lower_bound >= self.best_num_bins:
             return
         
@@ -64,7 +68,7 @@ class BinPackingBnB:
                 current_bins[i].pop()
         
         # Branche 2 : Créer un nouveau bin pour cet item
-        if len(current_bins) + 1 < self.best_num_bins:  # Élagage
+        if len(current_bins) + 1 < self.best_num_bins: 
             new_bin = [current_item]
             current_bins.append(new_bin)
             self.branch_and_bound(item_index + 1, current_bins)
@@ -143,35 +147,36 @@ if __name__ == "__main__":
     print("=" * 50)
 
     # A debug
-    # instance={
-    #     'name': 'Items identiques',
-    #     'items': [7, 5, 3, 3, 2, 2, 1],
-    #     'capacite_max_bac': 10,
-    # }
-    # solver = BinPackingBnB(instance['items'], instance['capacite_max_bac'])
-    # stats = solver.solve()
-    # print_solution(instance['items'], stats['solution'], stats, instance['capacite_max_bac'], instance['name'])
-    # print("\n" + "="*70 + "\n")
+    instance={
+        'name': 'Items identiques',
+        # 'items': [7, 5, 3, 3, 2, 2, 1],
+        'items': [8,8,4,4,3],
+        'capacite_max_bac': 10,
+    }
+    solver = BinPackingBnB(instance['items'], instance['capacite_max_bac'])
+    stats = solver.solve()
+    print_solution(instance['items'], stats['solution'], stats, instance['capacite_max_bac'], instance['name'])
+    print("\n" + "="*70 + "\n")
 
-    instances = get_instance_par_categorie('basic')
-    print("BRANCH AND BOUND BASIC:")
-    for i, instance in enumerate(instances, 1):
-        try:
-            solver = BinPackingBnB(instance['items'], instance['capacite_max_bac'])
-            stats = solver.solve()
-            print_solution(instance['items'], stats['solution'], stats, instance['capacite_max_bac'], instance['name'])
-            print("\n" + "="*70 + "\n")
-        except Exception as e:
-            print(f" Erreur: {e}")
+    # instances = get_instance_par_categorie('basic')
+    # print("BRANCH AND BOUND BASIC:")
+    # for i, instance in enumerate(instances, 1):
+    #     try:
+    #         solver = BinPackingBnB(instance['items'], instance['capacite_max_bac'])
+    #         stats = solver.solve()
+    #         print_solution(instance['items'], stats['solution'], stats, instance['capacite_max_bac'], instance['name'])
+    #         print("\n" + "="*70 + "\n")
+    #     except Exception as e:
+    #         print(f" Erreur: {e}")
 
-    print("BRANCH AND BOUND HARD:")
-    instances = get_instance_par_categorie('hard')
+    # print("BRANCH AND BOUND HARD:")
+    # instances = get_instance_par_categorie('hard')
 
-    for i, instance in enumerate(instances, 1):
-        try:
-            solver = BinPackingBnB(instance['items'], instance['capacite_max_bac'])
-            stats = solver.solve()
-            print_solution(instance['items'], stats['solution'], stats, instance['capacite_max_bac'], instance['name'])
-            print("\n" + "="*70 + "\n")
-        except Exception as e:
-            print(f" Erreur: {e}")
+    # for i, instance in enumerate(instances, 1):
+    #     try:
+    #         solver = BinPackingBnB(instance['items'], instance['capacite_max_bac'])
+    #         stats = solver.solve()
+    #         print_solution(instance['items'], stats['solution'], stats, instance['capacite_max_bac'], instance['name'])
+    #         print("\n" + "="*70 + "\n")
+    #     except Exception as e:
+    #         print(f" Erreur: {e}")

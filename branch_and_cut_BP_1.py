@@ -10,7 +10,7 @@ class BinPackingBnC:
         self.capacite_max_bac = capacite_max_bac
         self.n_items = len(items)
         self.best_solution = None
-        self.best_num_bins = float('inf')
+        self.best_num_bins = float('inf') # Borne supérieure initiale
         self.nodes_explored = 0
         self.cuts_added = 0  # Compteur de coupes ajoutées
         self.cuts_applied = 0  # Compteur de coupes appliquées
@@ -191,25 +191,37 @@ if __name__ == "__main__":
     print("RESULTATS DU BRANCH AND CUT - BIN PACKING")
     print("=" * 50)
 
-    instance = get_instance_par_categorie('basic')
+    # instance = get_instance_par_categorie('basic')
+    instance={
+        'name': 'Items identiques',
+        # 'items': [7, 5, 3, 3, 2, 2, 1],
+        'items': [10, 8, 7, 5, 5],
+        'capacite_max_bac': 16,
+    }
+
+    solver_bnc = BinPackingBnC(instance['items'], instance['capacite_max_bac'])
+    stats_bnc = solver_bnc.solve()
+    print_solution_bnc(instance['items'], stats_bnc['solution'], stats_bnc, 
+    instance['capacite_max_bac'], instance['name'])
+    print("\n" + "="*80 + "\n")
     
     # Test Branch and Cut seul
-    print("BRANCH AND CUT BASIC:")
-    for i, instance in enumerate(instance, 1):
-        solver_bnc = BinPackingBnC(instance['items'], instance['capacite_max_bac'])
-        stats_bnc = solver_bnc.solve()
-        print_solution_bnc(instance['items'], stats_bnc['solution'], stats_bnc, 
-                        instance['capacite_max_bac'], instance['name'])
-        print("\n" + "="*80 + "\n")
+    # print("BRANCH AND CUT BASIC:")
+    # for i, instance in enumerate(instance, 1):
+    #     solver_bnc = BinPackingBnC(instance['items'], instance['capacite_max_bac'])
+    #     stats_bnc = solver_bnc.solve()
+    #     print_solution_bnc(instance['items'], stats_bnc['solution'], stats_bnc, 
+    #                     instance['capacite_max_bac'], instance['name'])
+    #     print("\n" + "="*80 + "\n")
 
-    print("BRANCH AND CUT HARD:")
-    instance = get_instance_par_categorie('hard')
-    for i, instance in enumerate(instance, 1):
-        solver_bnc = BinPackingBnC(instance['items'], instance['capacite_max_bac'])
-        stats_bnc = solver_bnc.solve()
-        print_solution_bnc(instance['items'], stats_bnc['solution'], stats_bnc, 
-                        instance['capacite_max_bac'], instance['name'])
-        print("\n" + "="*80 + "\n")
+    # print("BRANCH AND CUT HARD:")
+    # instance = get_instance_par_categorie('hard')
+    # for i, instance in enumerate(instance, 1):
+    #     solver_bnc = BinPackingBnC(instance['items'], instance['capacite_max_bac'])
+    #     stats_bnc = solver_bnc.solve()
+    #     print_solution_bnc(instance['items'], stats_bnc['solution'], stats_bnc, 
+    #                     instance['capacite_max_bac'], instance['name'])
+    #     print("\n" + "="*80 + "\n")
     
     
     
